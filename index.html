@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Tracker</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="tracker-container">
+        <header class="tracker-header">
+            <h2>Expense Tracker</h2>
+            <div class="balance-card">
+                <small>YOUR BALANCE</small>
+                <h1 id="balance">₹0.00</h1>
+            </div>
+        </header>
+
+        <div class="summary-container">
+            <div class="summary-box income-box">
+                <h4>Income</h4>
+                <p id="money-plus" class="money plus">+₹0.00</p>
+            </div>
+            <div class="summary-box expense-box">
+                <h4>Expense</h4>
+                <p id="money-minus" class="money minus">-₹0.00</p>
+            </div>
+        </div>
+
+        <section class="history-section">
+            <h3>Transaction History</h3>
+            <ul id="transaction-list" class="list">
+                </ul>
+        </section>
+
+        <section class="form-section">
+            <h3>Add New Transaction</h3>
+            <form id="transaction-form">
+                <div class="form-control">
+                    <label for="text">Description</label>
+                    <input type="text" id="text" placeholder="e.g., Groceries, Salary, Rent" required />
+                </div>
+                
+                <div class="form-control">
+                    <label for="amount">Amount</label>
+                    <small>(Use negative values for expenses, positive for income)</small>
+                    <input type="number" step="0.01" id="amount" placeholder="e.g., -500 or 12000" required />
+                </div>
+
+                <button type="submit" class="btn-submit">Add Transaction</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

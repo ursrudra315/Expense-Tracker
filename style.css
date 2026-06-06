@@ -1,0 +1,205 @@
+/* --- Global Theme Variables --- */
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-muted: #888888;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --primary-color: #4a90e2;
+    --primary-hover: #357abd;
+    --border-color: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Container Frame --- */
+.tracker-container {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.tracker-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.tracker-header h2 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.balance-card {
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.balance-card small {
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.balance-card h1 {
+    font-size: 2.2rem;
+    margin-top: 5px;
+}
+
+/* --- Summary Container (Income vs Expense) --- */
+.summary-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.summary-box {
+    flex: 1;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
+}
+
+.summary-box h4 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.money {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.money.plus { color: var(--success-color); }
+.money.minus { color: var(--danger-color); }
+
+/* --- Transaction Lists --- */
+h3 {
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+.list {
+    list-style-type: none;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 30px;
+    padding-right: 5px;
+}
+
+.list li {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.list li.plus { border-right: 5px solid var(--success-color); }
+.list li.minus { border-right: 5px solid var(--danger-color); }
+
+/* Delete Button styling */
+.delete-btn {
+    cursor: pointer;
+    background-color: var(--danger-color);
+    border: none;
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    transform: translateX(-110%);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.list li:hover .delete-btn {
+    opacity: 1;
+    transform: translateX(10px);
+}
+
+/* --- Form Controller Inputs --- */
+.form-control {
+    margin-bottom: 15px;
+}
+
+.form-control label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.form-control small {
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-control input {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: block;
+    font-size: 1rem;
+    padding: 12px;
+    width: 100%;
+    outline: none;
+    background-color: #fafafa;
+}
+
+.form-control input:focus {
+    border-color: var(--primary-color);
+    background-color: #ffffff;
+}
+
+.btn-submit {
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px;
+    width: 100%;
+    margin-top: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+}
